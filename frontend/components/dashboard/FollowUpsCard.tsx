@@ -24,11 +24,18 @@ const PriorityBadge: Record<string, string> = {
   high: 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-200',
 }
 
-function formatDate(date: Date): string {
-  return date.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-  })
+function formatDate(date?: string | Date) {
+  if (!date) return "No Date";
+
+  const d = new Date(date);
+
+  if (isNaN(d.getTime())) return "No Date";
+
+  return d.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
 }
 
 export default function FollowUpsCard({ followUps }: FollowUpsCardProps) {
@@ -70,7 +77,8 @@ export default function FollowUpsCard({ followUps }: FollowUpsCardProps) {
                 {formatDate(followUp.dueDate)}
               </span>
               <span className={`text-xs font-semibold px-2 py-1 rounded-full ${PriorityBadge[followUp.priority]}`}>
-                {followUp.priority.charAt(0).toUpperCase() + followUp.priority.slice(1)}
+                {(followUp.priority ?? "medium").charAt(0).toUpperCase() +
+                  (followUp.priority ?? "medium").slice(1)}
               </span>
             </div>
           </div>

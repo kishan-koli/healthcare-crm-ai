@@ -1,309 +1,211 @@
-# HealthCRM - Enterprise AI-First CRM Layout Shell
+<div align="center">
 
-> A production-ready, fully-typed React 19 + TypeScript CRM layout for healthcare professionals with premium glassmorphic design, smooth dark/light mode support, and comprehensive accessibility.
+# 🏥 AI-First Healthcare CRM
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-![Status](https://img.shields.io/badge/status-Production%20Ready-green)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue)
-![React](https://img.shields.io/badge/React-19-blue)
-![Next.js](https://img.shields.io/badge/Next.js-16-black)
+An AI-powered Healthcare CRM built using **FastAPI**, **PostgreSQL**, **Groq LLM**, and **LangGraph** to help Medical Representatives efficiently manage Healthcare Professionals (HCPs), doctor interactions, AI-generated summaries, follow-ups, and analytics.
 
-## ✨ Features
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-Agent%20Orchestration-1C3C3C)
+![Groq](https://img.shields.io/badge/Groq-LLM-F55036)
+![Next.js](https://img.shields.io/badge/Next.js-Frontend-black?logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)
 
-- **🎨 Premium Design System** - Glassmorphic effects, smooth animations, professional color palette
-- **🌓 Dark/Light Mode** - System preference detection, smooth transitions, persistent storage
-- **📱 Responsive Layout** - Collapsible sidebar, mobile-optimized navbar, adaptive content
-- **⌨️ Keyboard Shortcuts** - Cmd+K for global search, Escape to close, Tab navigation
-- **🔔 Notifications** - Real-time alerts, badge counts, dismiss functionality
-- **👤 User Profile** - Profile menu with theme toggle and logout
-- **🔍 Global Search** - Cmd+K support with keyboard hints
-- **♿ Accessibility** - WCAG AA compliant, semantic HTML, ARIA labels
-- **📦 Type Safe** - 100% TypeScript, zero `any` types, full type coverage
-- **⚡ Performance** - ~45KB bundle, optimized CSS, lazy loading
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js 18+ 
-- pnpm (or npm/yarn)
-
-### Installation
-
-```bash
-# Clone or download this project
-cd healthcrm
-
-# Install dependencies
-pnpm install
-
-# Start development server
-pnpm dev
-```
-
-Visit [http://localhost:3000](http://localhost:3000) to see your CRM!
-
-### Build for Production
-
-```bash
-pnpm build
-pnpm start
-```
-
-## 📚 Documentation
-
-### Getting Started
-- **[PROJECT_SUMMARY.md](./PROJECT_SUMMARY.md)** - Quick overview, file structure, customization guide
-- **[ARCHITECTURE.md](./ARCHITECTURE.md)** - Deep dive into system design and components
-- **[EXTENDING.md](./EXTENDING.md)** - How to add features, pages, and components
-
-### Verification
-- **[COMPLETION.md](./COMPLETION.md)** - Full checklist of what's included and tested
-
-## 🏗️ Project Structure
-
-```
-healthcrm/
-├── app/
-│   ├── layout.tsx              # Root layout with theme setup
-│   ├── page.tsx               # Demo page
-│   └── globals.css            # Tailwind & design tokens
-├── components/layout/
-│   ├── MainLayout.tsx         # Main wrapper
-│   ├── Sidebar.tsx            # Navigation sidebar
-│   ├── Navbar.tsx             # Top bar
-│   ├── NavbarSearch.tsx       # Global search
-│   ├── NavbarNotifications.tsx # Notifications
-│   └── NavbarProfile.tsx      # User menu
-├── lib/
-│   ├── types.ts               # TypeScript interfaces
-│   ├── hooks/
-│   │   ├── useTheme.ts       # Theme management
-│   │   └── useSidebar.ts     # Sidebar state
-│   └── utils/
-│       └── cn.ts              # Utilities
-├── ARCHITECTURE.md
-├── EXTENDING.md
-├── PROJECT_SUMMARY.md
-└── COMPLETION.md
-```
-
-## 🎯 Key Components
-
-### Sidebar
-- 8 pre-configured healthcare navigation items
-- Smooth collapse/expand animation
-- Badge counts with pulse effect
-- Tooltip system for compact mode
-- Glass effect styling
-
-### Navbar
-- **Search**: Cmd+K keyboard shortcut
-- **Notifications**: Real-time alerts with dropdown
-- **Profile**: User menu with theme toggle
-
-### Theme System
-- Light/Dark modes with system detection
-- Smooth transitions
-- localStorage persistence
-- OKLCh color space for perceptual uniformity
-
-## 🎨 Design System
-
-### Colors (OKLCh)
-- **Primary**: Medical Blue `oklch(0.44 0.15 250)`
-- **Accent**: Teal `oklch(0.45 0.14 190)`
-- **Destructive**: Coral Red `oklch(0.58 0.24 27)`
-- **Background**: Off-white light / Deep charcoal dark
-
-### Typography
-- **Font**: Google Inter
-- **Weights**: 300-800 for complete hierarchy
-- **Line Height**: 1.4-1.6 for readability
-
-### Components
-- `.glass-effect` - Base glassmorphic styling
-- `.glass-card` - With shadow layers
-- `.nav-item` - Navigation styling
-
-## 🔧 Customization
-
-### Change Brand Color
-
-Edit `app/globals.css`:
-```css
---primary: oklch(0.44 0.15 250); /* Change to your color */
-```
-
-### Add Navigation Item
-
-Edit `components/layout/MainLayout.tsx`:
-```typescript
-{
-  id: 'new-item',
-  label: 'New Item',
-  icon: <IconComponent className="w-5 h-5" />,
-  href: '/new-item',
-  badge: 0,
-}
-```
-
-### Create a New Page
-
-```typescript
-// app/my-page/page.tsx
-'use client'
-import MainLayout from '@/components/layout/MainLayout'
-
-export default function MyPage() {
-  return (
-    <MainLayout>
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-3xl font-bold">My Page</h1>
-        {/* Your content */}
-      </div>
-    </MainLayout>
-  )
-}
-```
-
-## 📱 Responsive Design
-
-- **Desktop**: Full sidebar + navbar + content
-- **Tablet**: Collapsible sidebar with icons
-- **Mobile**: Optimized for small screens
-
-## ♿ Accessibility
-
-- WCAG AA compliant color contrast
-- Semantic HTML structure
-- ARIA labels and descriptions
-- Keyboard navigation (Tab, Escape, Cmd+K)
-- Focus visible styles
-- Screen reader optimized
-
-## 🚀 Deployment
-
-### Vercel (Recommended)
-```bash
-vercel
-```
-
-### Other Platforms
-Works with any Node.js hosting:
-- AWS Amplify
-- Azure App Service
-- Heroku
-- Self-hosted Docker
-
-## 📊 Performance
-
-| Metric | Value |
-|--------|-------|
-| Bundle Size | ~45KB (gzipped) |
-| CSS Size | ~8KB |
-| Initial Load | <100KB |
-| TypeScript Coverage | 100% |
-| Accessibility | WCAG AA |
-
-## 🛠️ Tech Stack
-
-- **Framework**: Next.js 16 (App Router)
-- **Language**: TypeScript 5
-- **Styling**: Tailwind CSS v4
-- **Icons**: Lucide React
-- **Runtime**: Node.js 18+
-- **Package Manager**: pnpm
-
-## 📦 Scripts
-
-```bash
-# Development
-pnpm dev              # Start dev server
-
-# Production
-pnpm build           # Build for production
-pnpm start           # Start production server
-
-# Code Quality
-pnpm tsc --noEmit   # Type checking
-```
-
-## 🤝 Contributing
-
-This is a production-ready template. Feel free to:
-- Fork and customize
-- Add features
-- Improve accessibility
-- Optimize performance
-- Share improvements
-
-## 📄 License
-
-This project is provided as-is for production use. Customize and extend as needed for your organization.
-
-## 📞 Support
-
-For questions or issues:
-1. Check the documentation files (ARCHITECTURE.md, EXTENDING.md)
-2. Review the code comments
-3. Check Next.js documentation
-4. Review Tailwind CSS documentation
-
-## 🎓 Learning Resources
-
-- [Next.js 16 Docs](https://nextjs.org/docs)
-- [Tailwind CSS Docs](https://tailwindcss.com/docs)
-- [React Docs](https://react.dev)
-- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
-- [Lucide Icons](https://lucide.dev)
-
-## 🌟 What's Included
-
-✅ Fully responsive layout
-✅ Dark/light mode theme system
-✅ Collapsible sidebar navigation
-✅ Global search with Cmd+K
-✅ Real-time notifications
-✅ User profile menu
-✅ Complete TypeScript types
-✅ Accessibility features
-✅ Production-ready code
-✅ Comprehensive documentation
-✅ Demo page with examples
-✅ Utility functions
-
-## 📋 Navigation Items
-
-1. **Dashboard** - Overview and metrics
-2. **HCP Directory** - Healthcare professionals database
-3. **Log Interaction** - Record interactions
-4. **AI Assistant** - AI-powered insights
-5. **Interaction History** - Past interactions
-6. **Follow-ups** - Pending tasks
-7. **Analytics** - Trends and reports
-8. **Settings** - Preferences
-
-## 🎯 Next Steps
-
-1. ✅ Review the documentation (you're reading it!)
-2. 📖 Read [PROJECT_SUMMARY.md](./PROJECT_SUMMARY.md) for an overview
-3. 🏗️ Review [ARCHITECTURE.md](./ARCHITECTURE.md) for deep dive
-4. 🔧 Customize branding and colors
-5. ➕ Add your first custom page
-6. 🚀 Deploy to production
-
-## ✨ Highlights
-
-- **Zero Runtime Errors** - Fully typed and tested
-- **Production Grade** - Ready to deploy immediately
-- **Modular Design** - Easy to extend and customize
-- **Accessible** - WCAG AA compliant
-- **Modern Stack** - Latest Next.js, React, TypeScript
-- **Professional UI** - Premium glassmorphic design
+</div>
 
 ---
 
-**HealthCRM** - Enterprise CRM layout for healthcare professionals  
-**Version 1.0.0** | **Status: Production Ready** ✅
+## 🚀 Features
 
-Start building your healthcare platform today! 🚀
+### 👨‍⚕️ HCP Management
+- Add Healthcare Professionals (Doctors)
+- View HCP directory
+- Store specialization, hospital, city, and contact details
+
+### 📝 Doctor Interaction Management
+- Log doctor visits with feedback and duration tracking
+- Sentiment tracking and outcome recording
+- Follow-up action creation
+
+### 🤖 AI Integration
+- AI-generated interaction summaries using **Groq LLM**
+- **LangGraph** workflow for multi-step AI processing
+- Automatic summarization of doctor interactions
+
+### 📊 Dashboard
+- Total HCPs and today's visits
+- Pending follow-ups
+- AI insights and recent interactions
+
+### 📅 Follow-up Management
+- Automatic follow-up creation
+- Track and update follow-up status
+
+### 📄 API Documentation
+- Swagger UI and OpenAPI documentation
+- REST APIs
+
+---
+
+## 🛠 Tech Stack
+
+| Category | Technology |
+|---|---|
+| Backend Framework | FastAPI |
+| Language | Python |
+| ORM | SQLAlchemy |
+| Database | PostgreSQL |
+| Validation | Pydantic |
+| Agent Orchestration | LangGraph, LangChain |
+| LLM Provider | Groq |
+| Frontend Framework | Next.js |
+| Frontend Library | React |
+| Frontend Language | TypeScript |
+| Styling | Tailwind CSS |
+
+---
+
+## 📂 Project Structure
+
+```text
+healthcare-crm/
+├── backend/
+│   └── app/
+│       ├── api/
+│       ├── ai/
+│       ├── database/
+│       ├── models/
+│       ├── schemas/
+│       ├── services/
+│       ├── config.py
+│       └── main.py
+├── frontend/
+│   ├── app/
+│   ├── components/
+│   ├── lib/
+│   └── public/
+└── README.md
+```
+
+---
+
+## ⚙️ Installation
+
+**1. Clone the repository**
+```bash
+git clone https://github.com/kishan-koli/healthcare-crm.git
+cd healthcare-crm
+```
+
+**2. Backend setup**
+```bash
+cd backend
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+
+# macOS / Linux
+source venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+Create a `.env` file inside `backend/`:
+```env
+DATABASE_URL=postgresql://postgres:password@localhost:5432/ai_crm
+GROQ_API_KEY=YOUR_GROQ_API_KEY
+```
+
+Run the backend:
+```bash
+uvicorn app.main:app --reload
+```
+- API: `http://127.0.0.1:8000`
+- Swagger Docs: `http://127.0.0.1:8000/docs`
+
+**3. Frontend setup**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+- App: `http://localhost:3000`
+
+---
+
+## 🤖 AI Workflow
+
+```text
+Doctor Interaction → FastAPI API → LangGraph Workflow → Groq LLM
+   → AI Summary Generated → Stored in PostgreSQL → Displayed on Dashboard
+```
+
+---
+
+## 📸 Screenshots
+
+![Dashboard](public/screenshots/dashboard.png)
+*Dashboard — Total HCPs, today's visits, pending follow-ups, and AI insights*
+
+![Swagger API Docs](public/screenshots/swagger-docs.png)
+*Interactive Swagger/OpenAPI documentation for HCP and Interaction endpoints*
+
+![AI-Generated Summary](public/screenshots/ai-summary.png)
+*AI-generated interaction summary produced via the LangGraph + Groq workflow*
+
+---
+
+## 📌 API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/hcps/` | List all HCPs |
+| `POST` | `/hcps/` | Create a new HCP |
+| `POST` | `/interactions/` | Log a doctor interaction |
+| `GET` | `/dashboard/stats` | Fetch dashboard analytics |
+| `GET` | `/followups/` | List follow-ups |
+| `PATCH` | `/followups/{id}` | Update follow-up status |
+
+---
+
+## 🌟 Highlights
+
+- FastAPI backend with PostgreSQL and SQLAlchemy ORM
+- LangGraph + Groq LLM integration for AI-generated doctor summaries
+- Dashboard analytics with follow-up tracking
+- Interactive Swagger API documentation
+- Responsive React/Next.js frontend
+
+---
+
+## 🔮 Future Improvements
+
+- [ ] Authentication (JWT) and role-based access
+- [ ] AI chat assistant
+- [ ] Email and WhatsApp follow-up notifications
+- [ ] PDF report generation
+- [ ] Doctor recommendation engine
+
+---
+
+## 👨‍💻 Developer
+
+**Kishan Koli**
+B.Tech — Computer Science Engineering, AI & Full Stack Developer
+
+🔗 [GitHub](https://github.com/kishan-koli)
+
+---
+
+## 📄 License
+
+This project was developed for educational, learning, and portfolio purposes.
+
+---
+
+<div align="center">
+
+⭐ If you like this project, don't forget to star this repository!
+
+</div>
